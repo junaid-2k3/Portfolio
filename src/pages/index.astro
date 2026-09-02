@@ -18,13 +18,15 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={siteConfig.description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
     <title>{siteConfig.name} - {siteConfig.title}</title>
+    <script is:inline>
+      // Opt in to the pre-animation hidden state only when JS is running and the
+      // visitor has not asked for reduced motion. Runs before first paint, so
+      // there is no flash of content that is about to be hidden.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-anim");
+      }
+    </script>
   </head>
   <body>
     <Header />
@@ -41,17 +43,5 @@ import "../styles/global.css";
 </html>
 
 <script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-  );
-
-  document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+  import "../scripts/animations";
 </script>

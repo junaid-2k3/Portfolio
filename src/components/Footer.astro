@@ -20,13 +20,19 @@ const hasCertifications =
         <p class="text-base text-gray-600">
           {siteConfig.title}
         </p>
-        <div class="flex gap-x-6">
+        {
+          siteConfig.location && (
+            <p class="text-sm text-gray-500">{siteConfig.location}</p>
+          )
+        }
+        <div class="flex gap-x-6" data-social-row>
           {
             siteConfig.social?.email && (
               <a
                 href={`mailto:${siteConfig.social.email}`}
                 aria-label="Email"
                 class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+                data-social-icon
                 style={`--accent-color: ${siteConfig.accentColor}`}
               >
                 <svg
@@ -49,6 +55,33 @@ const hasCertifications =
             )
           }
           {
+            siteConfig.social?.phone && (
+              <a
+                href={`tel:${siteConfig.social.phone.replace(/[^+\d]/g, "")}`}
+                aria-label="Phone"
+                class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+                data-social-icon
+                style={`--accent-color: ${siteConfig.accentColor}`}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-6 w-6"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+                </svg>
+              </a>
+            )
+          }
+          {
             siteConfig.social?.linkedin && (
               <a
                 href={siteConfig.social.linkedin}
@@ -56,6 +89,7 @@ const hasCertifications =
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+                data-social-icon
                 style={`--accent-color: ${siteConfig.accentColor}`}
               >
                 <svg
@@ -88,6 +122,7 @@ const hasCertifications =
                 rel="noopener noreferrer"
                 aria-label="Twitter"
                 class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+                data-social-icon
                 style={`--accent-color: ${siteConfig.accentColor}`}
               >
                 <svg
@@ -117,6 +152,7 @@ const hasCertifications =
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]"
+                data-social-icon
                 style={`--accent-color: ${siteConfig.accentColor}`}
               >
                 <svg

@@ -1,19 +1,36 @@
 @import "tailwindcss";
 
+/* Self-hosted IBM Plex Mono — replaces the render-blocking Google Fonts link */
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
+
 body {
   font-family: 'IBM Plex Mono', monospace;
 }
 
-/* Scroll reveal */
-[data-reveal] {
+/*
+ * Pre-animation hidden state.
+ *
+ * Only applied under .js-anim, which the inline head script in index.astro adds
+ * when JS runs AND the visitor has not asked for reduced motion. Without that
+ * class nothing is hidden, so a failed bundle, a no-JS visitor, or a
+ * reduced-motion visitor all get the finished page.
+ */
+.js-anim [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-[data-reveal].revealed {
+/* The hero H1 is the LCP element: it animates on transform only, never opacity. */
+.js-anim [data-reveal-transform] {
   opacity: 1;
-  transform: translateY(0);
+}
+
+/* Nav starts off-screen; Motion brings it in once the hero scrolls away. */
+.js-anim [data-nav] {
+  opacity: 0;
+  transform: translateY(-100%);
 }
 
 /* Cursor blink for hero */
@@ -26,4 +43,34 @@ body {
   content: '_';
   animation: cursor-blink 1.2s step-end infinite;
   margin-left: 2px;
+}
+
+/* Hero backdrop blobs */
+.hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/*
+ * Nav active-link underline.
+ *
+ * Motion cannot target a pseudo-element, so it animates the --nav-underline
+ * custom property on the link and the pseudo-element reads it.
+ */
+.nav-link {
+  position: relative;
+  --nav-underline: 0%;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: var(--nav-underline);
+  background-color: var(--accent-color);
 }

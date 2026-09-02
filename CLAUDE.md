@@ -4,61 +4,46 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a modern, minimalist portfolio template built with Astro and Tailwind CSS v4. It's designed to be easily customizable through a single configuration file while maintaining a clean, professional appearance.
+Personal portfolio site for Junaid Ahmad, built with Astro 5 and Tailwind CSS v4. It is a single static page whose entire content lives in one config file. Originally forked from RyanFitzgerald/devportfolio and customized.
 
-## Tech Stack
-
-- **Astro**: Static site generator
-- **Tailwind CSS v4**: Utility-first CSS framework using the new @tailwindcss/vite plugin
-- **TypeScript**: For type-safe configuration
-- **Tabler Icons**: Icon library
-
-## Development Commands
+## Commands
 
 ```bash
-npm run dev       # Start development server
-npm run build     # Build for production
-npm run preview   # Preview production build
+npm install
+npm run dev       # dev server at http://localhost:4321
+npm run build     # static build to dist/
+npm run preview   # serve the built output
 ```
+
+No linter, no test framework, no CI. `npm run build` is the only correctness gate (it type-checks `.astro` files and the config).
 
 ## Architecture
 
-The project follows a component-based architecture with all customization centralized in `src/config.ts`:
+### Content lives only in `src/config.ts`
 
-- **Components** (`src/components/`): Individual Astro components for each section (Hero, About, Projects, Experience, Education, Header, Footer)
-- **Main Layout** (`src/pages/index.astro`): Single-page layout that imports all components
-- **Configuration** (`src/config.ts`): Single source of truth for all content and customization
+Every component imports `siteConfig` directly — there are no props passed between components and no content in markup. Editing copy, projects, jobs, education, or certifications means editing `src/config.ts` and nothing else.
 
-### Key Architectural Decisions
+`siteConfig` shape: `name`, `title`, `description`, `accentColor`, `social` (`email`/`linkedin`/`twitter`/`github`, each optional), `aboutMe`, `skills[]`, `projects[]` (`name`, `description`, `skills[]`, optional `link`), `experience[]` (`company`, `title`, `dateRange`, `bullets[]`), `education[]` (`school`, `degree`, `dateRange`, `achievements[]`), `certifications[]` (`name`, `issuer`, `date`).
 
-1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
-2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
-3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Accent Color System**: Single `accentColor` in config propagates throughout the site via CSS custom properties
+There is no TypeScript interface on `siteConfig`; its type is inferred. Adding a field is just adding a key, but the component reading it must also handle it being absent.
 
-## Important Implementation Details
+### Self-hiding sections
 
-- The site uses Tailwind CSS v4 with the Vite plugin configuration
-- No linting or testing framework is currently configured
-- All components are in `.astro` format (not React/Vue/etc)
-- The project uses IBM Plex Mono font loaded from Google Fonts
-- Social links in the config are all optional and will conditionally render
+Each section component computes a `has<Section>` guard at the top of its frontmatter (`siteConfig.x && siteConfig.x.length > 0`) and renders nothing when false. `Header.astro` and `Footer.astro` recompute the same guards independently to decide which nav anchors to show. Adding or removing a section therefore touches three files: the component, `Header.astro`, and `Footer.astro` — plus `src/pages/index.astro` for placement in the page order.
 
-## Working with Components
+### Accent color
 
-When modifying components:
-1. Components read directly from the imported `siteConfig` object
-2. Use Tailwind utility classes for styling
-3. Maintain the existing monospace font aesthetic
-4. Use Tabler Icons for consistency with existing icons
+`accentColor` is applied through inline `style` attributes on individual elements (a template literal setting `background-color`), not through a global CSS variable. Some interactive elements instead set a `--accent-color` custom property inline and consume it via arbitrary-value Tailwind classes for hover states. Match whichever pattern the neighbouring markup uses; there is no single theming layer to change.
 
-## Configuration Structure
+### Scroll reveal
 
-The `src/config.ts` exports a `siteConfig` object with these sections:
-- Basic info: name, title, description, accentColor
-- Social links: email, linkedin, twitter, github (all optional)
-- aboutMe: string
-- skills: string[]
-- projects: array of {name, description, link, skills}
-- experience: array of {company, title, dateRange, bullets}
-- education: array of {school, degree, dateRange, achievements}
+`src/pages/index.astro` holds a client `<script>` with an `IntersectionObserver` that watches every `[data-reveal]` element and adds `.revealed` once it enters the viewport (then unobserves). The transition itself is defined in `src/styles/global.css`. Any new animated block needs the bare `data-reveal` attribute; stagger is done with an inline `transition-delay` computed from the map index (see `Projects.astro`).
+
+`Header.astro` has its own inline script that toggles a scrolled state past `scrollY > 100`. The header is desktop-only (`hidden md:block`).
+
+## Conventions
+
+- Tailwind v4 through `@tailwindcss/vite`; there is no `tailwind.config.*`. Global styles and the `@import "tailwindcss"` live in `src/styles/global.css`, imported once from `index.astro`.
+- Icons are hand-inlined Tabler SVG markup. No icon package is installed — copy the SVG rather than adding a dependency.
+- IBM Plex Mono is loaded from Google Fonts in `index.astro` and set on `body` in `global.css`. Keep the monospace aesthetic.
+- All components are `.astro`; no React/Vue integration is configured.

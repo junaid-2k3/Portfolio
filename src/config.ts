@@ -1,59 +1,173 @@
 export const siteConfig = {
   name: "Junaid Ahmad",
-  title: "CS Student & Software Developer",
+  title: "Machine Learning & AI Engineer",
+  location: "Hayatabad, Peshawar, Pakistan",
   description:
-    "Portfolio of Junaid Ahmad — CS student at FAST NUCES Peshawar specializing in AI, machine learning, and full-stack web development.",
+    "Portfolio of Junaid Ahmad — CS student at FAST NUCES Peshawar building across classical machine learning, deep learning, NLP, agentic AI systems, and MLOps tooling.",
   accentColor: "#0d9488",
   social: {
     email: "p240662@pwr.nu.edu.pk",
+    phone: "+92-302-8539528",
     linkedin: "https://linkedin.com/in/junaid-ahmad-713993327",
     twitter: undefined,
     github: "https://github.com/junaid-2k3",
   },
   aboutMe:
-    "I'm a Computer Science student at FAST National University of Computer and Emerging Sciences (NUCES), Peshawar, pursuing a B.S. in CS with a minor in Artificial Intelligence. I build at the intersection of machine learning and web development — from training predictive ML models and generating synthetic datasets to developing full-stack RESTful applications. I'm driven by clean code, hands-on problem-solving, and learning by building real things.",
+    "I'm a Computer Science student at FAST National University of Computer and Emerging Sciences (NUCES), Peshawar, pursuing a B.S. in CS with a minor in Artificial Intelligence. My work spans classical machine learning, deep learning, NLP, computer vision, and agentic AI systems — from training predictive models and implementing a Transformer from scratch to building RAG pipelines and multi-agent automation. Alongside that I work with MLOps tooling and full-stack RESTful web development, and I'm driven by clean code, hands-on problem-solving, and learning by building real things.",
+  aboutMeSarcastic:
+    "Read Attention Is All You Need once and has been insufferable ever since. Currently teaching a computer to read Urdu; the computer is not enjoying it.",
   skills: [
-    "C++",
-    "Python",
-    "JavaScript",
-    "SQL",
-    "Node.js",
-    "Express.js",
-    "HTML & CSS",
-    "MySQL",
-    "Scikit-learn",
-    "Pandas & NumPy",
-    "SDV",
-    "Git & GitHub",
-    "Linux CLI",
-    "Figma",
+    {
+      category: "Languages",
+      items: ["Python", "C++", "JavaScript", "SQL"],
+    },
+    {
+      category: "ML & Deep Learning",
+      items: [
+        "Scikit-learn",
+        "PyTorch",
+        "XGBoost",
+        "Pandas",
+        "NumPy",
+        "CNNs",
+        "RNNs/LSTMs",
+        "Transformers",
+        "Computer Vision (YOLO)",
+        "Classical NLP (TF-IDF)",
+      ],
+    },
+    {
+      category: "Agentic AI & LLMs",
+      items: [
+        "LangChain",
+        "RAG",
+        "Multi-Agent Systems",
+        "Prompt Engineering",
+        "LLM APIs",
+      ],
+    },
+    {
+      category: "MLOps & Tooling",
+      items: ["Git", "GitHub", "DVC", "MLflow", "Linux (CLI)"],
+    },
+    {
+      category: "Web Development",
+      items: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "RESTful APIs",
+        "MySQL",
+      ],
+    },
+    {
+      category: "Other Tools",
+      items: ["Figma", "Claude Code"],
+    },
   ],
   projects: [
     {
+      category: "Agentic AI & LLM",
+      name: "RAG Chatbot for University Website",
+      description:
+        "A Retrieval-Augmented Generation chatbot that answers student queries by grounding an LLM's responses in content scraped from the university website. Built a document chunking, embedding, and semantic-retrieval pipeline orchestrated with LangChain, reducing hallucinated answers by anchoring generation in retrieved context.",
+      skills: ["Python", "LangChain", "LLM APIs", "Embeddings"],
+    },
+    {
+      category: "Agentic AI & LLM",
+      name: "Multi-Agent Job/Internship Application System",
+      description:
+        "A multi-agent pipeline that autonomously scrapes job and internship postings, matches them against a candidate profile, submits applications, and tracks status end-to-end. Distinct agent roles — scraping, profile matching, applying, tracking — are orchestrated with LangChain to automate a workflow that is normally fully manual.",
+      skills: ["Python", "LangChain", "Web Scraping", "Automation"],
+    },
+    {
+      category: "Deep Learning, NLP & Computer Vision",
+      name: "Transformer & LLM Architecture Study",
+      description:
+        "Implemented a Transformer from scratch — encoder-decoder, multi-head self-attention, positional encoding — after reading the foundational papers including Attention Is All You Need. Studied the LLaMA 2 architecture to build a working understanding of modern decoder-only LLM design.",
+      skills: ["Python", "PyTorch"],
+    },
+    {
+      category: "Deep Learning, NLP & Computer Vision",
+      name: "English-to-Urdu Neural Machine Translation",
+      description:
+        "An English-to-Urdu translation model built on an LSTM-based sequence-to-sequence encoder-decoder architecture, then re-implemented with the from-scratch Transformer to compare results and behaviour against the LSTM baseline.",
+      skills: ["Python", "PyTorch", "LSTM", "Transformers"],
+    },
+    {
+      category: "Deep Learning, NLP & Computer Vision",
+      name: "Image Captioning (CNN + LSTM + Attention)",
+      description:
+        "An image captioning pipeline pairing CNN-based image feature extraction with an LSTM decoder and an attention mechanism to generate natural-language captions.",
+      skills: ["Python", "PyTorch", "CNN", "LSTM"],
+    },
+    {
+      category: "Deep Learning, NLP & Computer Vision",
+      name: "Handwritten Digit & Character Recognition",
+      description:
+        "CNN classifiers trained on MNIST and EMNIST to recognise handwritten digits and characters, then extended into a small handwritten equation recogniser.",
+      skills: ["Python", "PyTorch", "CNN"],
+    },
+    {
+      category: "Deep Learning, NLP & Computer Vision",
+      name: "Real-Time Theft Detection System",
+      description:
+        "A real-time object detection system using YOLO to flag theft-related activity from live video — a scaled-down personal implementation inspired by large-scale public safety surveillance systems such as Safe City Lahore.",
+      skills: ["Python", "PyTorch", "YOLO", "OpenCV"],
+    },
+    {
+      category: "Deep Learning, NLP & Computer Vision",
+      name: "Urdu OCR",
+      description:
+        "In progress: an OCR system for Urdu script, tackling the challenges of cursive and connected character recognition.",
+      skills: ["Python", "PyTorch"],
+    },
+    {
+      category: "Classical Machine Learning",
       name: "Synthetic Data Enhancement Platform",
       description:
         "An ML platform that evaluates dataset quality and quantifies the impact of synthetic data generation on model performance. Implements anomaly detection, skewness evaluation, and automated preprocessing workflows — with measurable accuracy improvements demonstrated across regression and classification benchmarks.",
       skills: ["Python", "SDV", "Pandas", "Scikit-learn", "NumPy"],
     },
     {
-      name: "Quora Clone",
+      category: "Classical Machine Learning",
+      name: "Stock Market Movement Predictor",
       description:
-        "A full-stack Q&A web application with complete CRUD operations for post creation, editing, and deletion. Built server-side routing and database persistence with Express.js and MySQL, delivering an end-to-end full-stack implementation.",
-      skills: ["Node.js", "Express.js", "MySQL", "HTML", "CSS", "JavaScript"],
+        "Engineered features — previous returns, volume, moving averages, RSI, volatility — to predict next-day stock price direction, training and evaluating Random Forest, XGBoost, and Logistic Regression classifiers. Evaluated carefully given how difficult financial markets are to predict reliably; not presented as a production trading system.",
+      skills: ["Python", "Scikit-learn", "XGBoost"],
     },
     {
+      category: "Classical Machine Learning",
+      name: "Spam Email/SMS Classifier",
+      description:
+        "A text classification system that flags spam messages using TF-IDF vectorization with Naive Bayes, Logistic Regression, and SVM classifiers.",
+      skills: ["Python", "Scikit-learn", "NLP"],
+    },
+    {
+      category: "Classical Machine Learning",
       name: "Cricket Win/Loss Predictor",
       description:
         "A machine learning classifier that predicts cricket match outcomes using k-Nearest Neighbors (kNN). Managed the full ML pipeline — data preprocessing, feature engineering, model training, and performance evaluation.",
       skills: ["Python", "Scikit-learn"],
     },
     {
+      category: "Software Engineering",
+      name: "Quora Clone",
+      description:
+        "A full-stack Q&A web application with complete CRUD operations for post creation, editing, and deletion. Built server-side routing and database persistence with Express.js and MySQL, delivering an end-to-end full-stack implementation.",
+      skills: ["Node.js", "Express.js", "MySQL", "HTML", "CSS", "JavaScript"],
+    },
+    {
+      category: "Software Engineering",
       name: "Khata App",
       description:
         "A command-line expense tracker with persistent record storage via file I/O. Designed to simulate real-world financial tracking workflows with session-persistent data management and an intuitive CLI interface.",
       skills: ["C++"],
     },
     {
+      category: "Software Engineering",
       name: "Personality Analyser",
       description:
         "An interactive CLI tool that analyses user responses across multiple dimensions to determine personality type. Built with OOP principles and C++ STL, showcasing clean software design and structured user interaction.",
