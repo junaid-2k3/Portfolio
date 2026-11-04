@@ -1,5 +1,5 @@
 import { animate, hover, inView, press, scroll, stagger } from "motion";
-import { animate as anime, stagger as aStagger, text, utils } from "animejs";
+import { animate as anime, stagger as aStagger, text } from "animejs";
 import Lenis from "lenis";
 
 /*
@@ -39,13 +39,15 @@ function revealUp(el: Element, delay = 0) {
 }
 
 // ---------------------------------------------------------------------------
-// Reduced motion: the page is already in its final state (index.astro never
+// Reduced motion: the page is already in its final state (BaseLayout never
 // added .js-anim, so nothing is hidden). Do no setup at all.
+//
+// Every setup function is safe on pages that lack its elements (blog, about,
+// post pages): each one looks its hooks up and returns when there are none.
 // ---------------------------------------------------------------------------
 if (!prefersReducedMotion) {
   setupSmoothScroll();
   setupHero();
-  setupNav();
   setupSkills();
   setupProjects();
   setupTimeline();
@@ -57,6 +59,8 @@ if (!prefersReducedMotion) {
 // Smooth scroll
 // ---------------------------------------------------------------------------
 function setupSmoothScroll() {
+  // Long-form pages (blog posts) opt out so native scrolling and anchors work.
+  if (document.body.dataset.smoothScroll === "off") return;
   const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
 
   const raf = (time: number) => {
@@ -66,7 +70,7 @@ function setupSmoothScroll() {
   requestAnimationFrame(raf);
 
   // `scroll-behavior: smooth` is gone, so anchor clicks route through Lenis.
-  for (const link of $<HTMLAnchorElement>('a[href^="#"]')) {
+  for (const link of $<HTMLAnchorElement>('a[href^="#"]:not([href="#"])')) {
     link.addEventListener("click", (event) => {
       const target = one(link.getAttribute("href") ?? "");
       if (!target) return;
@@ -77,7 +81,7 @@ function setupSmoothScroll() {
 }
 
 // ---------------------------------------------------------------------------
-// Hero: greeting, split name, drifting blobs
+// Hero: greeting, split name
 // ---------------------------------------------------------------------------
 function setupHero() {
   const greeting = one("[data-hero-greeting]");
@@ -108,81 +112,6 @@ function setupHero() {
   tail.forEach((el, i) => revealUp(el, 0.55 + i * 0.08));
   if (socialRow) revealUp(socialRow, 0.8);
 
-  setupBlobs();
-}
-
-function setupBlobs() {
-  const blobs = $("[data-blob]");
-  if (!blobs.length) return;
-
-  blobs.forEach((blob, i) => {
-    anime(blob, {
-      translateX: utils.random(-70, 70),
-      translateY: utils.random(-60, 60),
-      scale: utils.random(9, 13) / 10,
-      duration: utils.random(12000, 20000),
-      delay: i * 400,
-      ease: "inOutSine",
-      loop: true,
-      alternate: true,
-    });
-  });
-}
-
-// ---------------------------------------------------------------------------
-// Nav: hidden over the hero, active underline follows the section in view
-// ---------------------------------------------------------------------------
-function setupNav() {
-  const nav = one("[data-nav]");
-  const hero = one("#hero");
-  if (!nav) return;
-
-  const show = () =>
-    animate(
-      nav,
-      { opacity: 1, transform: "translateY(0px)" },
-      { duration: 0.4, ease }
-    );
-  const hide = () =>
-    animate(
-      nav,
-      { opacity: 0, transform: "translateY(-100%)" },
-      { duration: 0.3, ease }
-    );
-
-  if (hero) {
-    // inView's callback fires on enter and its return value fires on leave.
-    inView(hero, () => {
-      hide();
-      return () => {
-        show();
-        nav.classList.add("bg-white/80", "backdrop-blur-sm");
-      };
-    });
-  }
-
-  const links = $<HTMLAnchorElement>(".nav-link", nav);
-  const setUnderline = (link: HTMLAnchorElement, active: boolean) =>
-    animate(
-      link,
-      { "--nav-underline": active ? "100%" : "0%" },
-      { duration: 0.3, ease }
-    );
-
-  for (const link of links) {
-    const section = one(link.getAttribute("href") ?? "");
-    if (!section) continue;
-    inView(
-      section,
-      () => {
-        setUnderline(link, true);
-        return () => setUnderline(link, false);
-      },
-      // A 15-card section never reaches a fixed visible ratio, so the root box
-      // is squeezed to a band across the viewport middle instead.
-      { margin: "-45% 0px -45% 0px" }
-    );
-  }
 }
 
 // ---------------------------------------------------------------------------

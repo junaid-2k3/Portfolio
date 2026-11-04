@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogList from "../../components/BlogList.astro";
+import { getPublishedPosts } from "../../lib/posts";
+import { siteConfig } from "../../config";
+
+const all = await getPublishedPosts();
+const size = siteConfig.blog.postsPerPage;
+const totalPages = Math.max(1, Math.ceil(all.length / size));
+---
+
+<BaseLayout title="Blog" description={`Blog by ${siteConfig.name}.`}>
+  <BlogList posts={all.slice(0, size)} currentPage={1} totalPages={totalPages} />
+</BaseLayout>

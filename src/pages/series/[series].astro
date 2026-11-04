@@ -1,0 +1,16 @@
+---
+import TaxonomyPosts from "../../components/TaxonomyPosts.astro";
+import { getPublishedPosts, groupBy } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const groups = groupBy(await getPublishedPosts(), (p) => p.data.series ? [p.data.series] : []);
+  return [...groups.entries()].map(([slug, { name, posts }]) => ({
+    params: { series: slug },
+    props: { name, posts },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<TaxonomyPosts kind="Series" name={name} indexHref="/series/" posts={posts} ordered />

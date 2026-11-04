@@ -4,7 +4,29 @@ export const siteConfig = {
   location: "Hayatabad, Peshawar, Pakistan",
   description:
     "Portfolio of Junaid Ahmad — CS student at FAST NUCES Peshawar building across classical machine learning, deep learning, NLP, agentic AI systems, and MLOps tooling.",
-  accentColor: "#0d9488",
+  siteUrl: "https://junaid-ahmad.netlify.app",
+  roles: ["CS Student", "AI/ML Engineer", "Developer"],
+  tagline: "I build software and explore AI.",
+  aboutShort:
+    "I'm a Computer Science student at FAST NUCES Peshawar working across machine learning, NLP and agentic AI systems. I write here about what I build and learn along the way.",
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Blog", href: "/blog" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: "/#contact" },
+  ],
+  blog: {
+    postsPerPage: 10,
+  },
+  // Comments use Giscus (GitHub Discussions). Fill these in from https://giscus.app
+  // once Discussions are enabled on the repo; comments stay hidden while empty.
+  giscus: {
+    repo: "",
+    repoId: "",
+    category: "",
+    categoryId: "",
+  },
   social: {
     email: "p240662@pwr.nu.edu.pk",
     phone: "+92-302-8539528",
@@ -71,6 +93,7 @@ export const siteConfig = {
     {
       category: "Agentic AI & LLM",
       name: "RAG Chatbot for University Website",
+      featured: true,
       description:
         "A Retrieval-Augmented Generation chatbot that answers student queries by grounding an LLM's responses in content scraped from the university website. Built a document chunking, embedding, and semantic-retrieval pipeline orchestrated with LangChain, reducing hallucinated answers by anchoring generation in retrieved context.",
       skills: ["Python", "LangChain", "LLM APIs", "Embeddings"],
@@ -78,6 +101,7 @@ export const siteConfig = {
     {
       category: "Agentic AI & LLM",
       name: "Multi-Agent Job/Internship Application System",
+      featured: true,
       description:
         "A multi-agent pipeline that autonomously scrapes job and internship postings, matches them against a candidate profile, submits applications, and tracks status end-to-end. Distinct agent roles — scraping, profile matching, applying, tracking — are orchestrated with LangChain to automate a workflow that is normally fully manual.",
       skills: ["Python", "LangChain", "Web Scraping", "Automation"],
@@ -85,6 +109,7 @@ export const siteConfig = {
     {
       category: "Deep Learning, NLP & Computer Vision",
       name: "Transformer & LLM Architecture Study",
+      featured: true,
       description:
         "Implemented a Transformer from scratch — encoder-decoder, multi-head self-attention, positional encoding — after reading the foundational papers including Attention Is All You Need. Studied the LLaMA 2 architecture to build a working understanding of modern decoder-only LLM design.",
       skills: ["Python", "PyTorch"],

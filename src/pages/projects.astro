@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Projects from "../components/Projects.astro";
+import { siteConfig } from "../config";
+---
+
+<BaseLayout title="Projects" description={`Projects by ${siteConfig.name}: machine learning, deep learning, agentic AI and software engineering.`}>
+  <PageHeading title="Projects" subtitle="Things I have built and studied." />
+  <Projects />
+</BaseLayout>

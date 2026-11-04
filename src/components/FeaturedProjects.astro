@@ -1,0 +1,25 @@
+---
+import { siteConfig } from "../config";
+import ProjectCard from "./ProjectCard.astro";
+
+type Project = (typeof siteConfig.projects)[number] & { featured?: boolean; link?: string };
+const projects = siteConfig.projects as Project[];
+const featured = projects.filter((p) => p.featured);
+const shown = (featured.length > 0 ? featured : projects).slice(0, 3);
+---
+
+{
+  shown.length > 0 && (
+    <section id="projects" class="border-t border-line py-16">
+      <div class="mx-auto max-w-5xl px-6">
+        <h2 class="text-center text-3xl font-bold tracking-tight text-fg" data-reveal>Projects</h2>
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3" data-project-group>
+          {shown.map((project) => <ProjectCard project={project} clamp />)}
+        </div>
+        <p class="mt-8 text-center" data-reveal>
+          <a href="/projects" class="font-semibold text-accent hover:underline">View all projects</a>
+        </p>
+      </div>
+    </section>
+  )
+}

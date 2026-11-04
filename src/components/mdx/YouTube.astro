@@ -1,0 +1,18 @@
+---
+interface Props {
+  id: string;
+  title?: string;
+}
+const { id, title = "YouTube video" } = Astro.props;
+---
+
+<div class="not-prose my-8 aspect-video overflow-hidden rounded-lg border border-line">
+  <iframe
+    class="h-full w-full"
+    src={`https://www.youtube-nocookie.com/embed/${id}`}
+    title={title}
+    loading="lazy"
+    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>

@@ -1,0 +1,45 @@
+---
+import PageHeading from "./PageHeading.astro";
+import PostCard from "./PostCard.astro";
+import Search from "./Search.astro";
+import type { Post } from "../lib/posts";
+
+interface Props {
+  posts: Post[];
+  currentPage: number;
+  totalPages: number;
+}
+const { posts, currentPage, totalPages } = Astro.props;
+const href = (n: number) => (n === 1 ? "/blog/" : `/blog/page/${n}/`);
+---
+
+<PageHeading title="Blog" subtitle="Notes on what I build and learn." />
+<div class="mx-auto max-w-3xl px-6">
+  <Search />
+  <p class="mt-6 flex flex-wrap gap-4 text-sm font-semibold text-accent">
+    <a href="/tags/" class="hover:underline">Tags</a>
+    <a href="/categories/" class="hover:underline">Categories</a>
+    <a href="/series/" class="hover:underline">Series</a>
+    <a href="/rss.xml" class="hover:underline">RSS</a>
+  </p>
+</div>
+<section class="mx-auto max-w-3xl px-6 py-10">
+  {
+    posts.length > 0 ? (
+      <div class="space-y-10">
+        {posts.map((post) => <PostCard post={post} detailed />)}
+      </div>
+    ) : (
+      <p class="text-center text-muted">No posts yet.</p>
+    )
+  }
+  {
+    totalPages > 1 && (
+      <nav class="mt-12 flex items-center justify-between text-sm font-semibold" aria-label="Pagination">
+        {currentPage > 1 ? <a href={href(currentPage - 1)} class="text-accent hover:underline">← Newer</a> : <span />}
+        <span class="text-muted">Page {currentPage} of {totalPages}</span>
+        {currentPage < totalPages ? <a href={href(currentPage + 1)} class="text-accent hover:underline">Older →</a> : <span />}
+      </nav>
+    )
+  }
+</section>

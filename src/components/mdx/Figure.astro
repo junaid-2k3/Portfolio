@@ -1,0 +1,13 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="not-prose my-8">
+  <img src={src} alt={alt} loading="lazy" class="w-full rounded-lg border border-line" />
+  {caption && <figcaption class="mt-2 text-center text-sm text-muted">{caption}</figcaption>}
+</figure>

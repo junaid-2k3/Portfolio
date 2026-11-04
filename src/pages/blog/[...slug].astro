@@ -1,0 +1,36 @@
+---
+import { render } from "astro:content";
+import PostLayout from "../../layouts/PostLayout.astro";
+import Callout from "../../components/mdx/Callout.astro";
+import Figure from "../../components/mdx/Figure.astro";
+import YouTube from "../../components/mdx/YouTube.astro";
+import { getAdjacent, getPublishedPosts, getRelated, getSeriesPosts } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      seriesPosts: getSeriesPosts(post, posts),
+      related: getRelated(post, posts),
+      ...getAdjacent(post, posts),
+    },
+  }));
+}
+
+const { post, seriesPosts, related, newer, older } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+---
+
+<PostLayout
+  post={post}
+  headings={headings}
+  minutes={remarkPluginFrontmatter.minutesRead ?? 1}
+  seriesPosts={seriesPosts}
+  related={related}
+  newer={newer}
+  older={older}
+>
+  <Content components={{ Callout, Figure, YouTube }} />
+</PostLayout>

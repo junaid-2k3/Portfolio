@@ -1,0 +1,42 @@
+---
+interface Props {
+  project: {
+    name: string;
+    description: string;
+    skills?: string[];
+    link?: string;
+  };
+  /** Clamp the description (home page previews). */
+  clamp?: boolean;
+}
+const { project, clamp = false } = Astro.props;
+---
+
+<!-- Wrapper carries the animation hooks; its first child is the surface Motion lifts on hover. -->
+<div data-reveal data-project-card class="h-full">
+  <article class="flex h-full flex-col rounded-xl border border-line border-t-2 border-t-accent bg-surface p-5">
+    <h3 class="text-lg font-semibold text-fg">{project.name}</h3>
+    <p class:list={["mt-2 text-muted", clamp && "line-clamp-4"]}>{project.description}</p>
+    {
+      project.skills && project.skills.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-2" data-project-tags>
+          {project.skills.map((skill) => (
+            <span class="rounded-full bg-chip px-2.5 py-1 text-xs font-medium text-fg">{skill}</span>
+          ))}
+        </div>
+      )
+    }
+    {
+      project.link && (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-auto pt-4 font-semibold text-accent hover:underline"
+        >
+          Code
+        </a>
+      )
+    }
+  </article>
+</div>

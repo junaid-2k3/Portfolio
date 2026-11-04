@@ -109,3 +109,28 @@ If you're looking for a clean and well-designed portfolio starter, I highly reco
 GitHub: https://github.com/RyanFitzgerald/devportfolio
 
 Thank you, Ryan, for sharing your work with the developer community.
+
+
+## Writing blog posts
+
+Create a Markdown or MDX file in `src/content/blog/`; the file name becomes the URL (`my-post.md` -> `/blog/my-post/`).
+
+```md
+---
+title: "Post title"
+description: "One-line summary used in lists and SEO."
+date: 2026-11-04
+tags: ["ai", "rag"]
+categories: ["Projects"]
+series: "Series name"      # optional
+seriesOrder: 1             # optional
+draft: false               # true hides it from production builds
+cover: ./cover.jpg         # optional, relative to the post
+coverAlt: "Describe the image"
+---
+```
+
+- `draft: true` and future dates are visible in `npm run dev` but excluded from production builds. A future-dated post appears on the first build after its date.
+- In `.mdx` files you can use `Callout`, `Figure` and `YouTube` (import from `src/components/mdx/`).
+- Search only works on `npm run build && npm run preview`, because the Pagefind index is built after the Astro build.
+- For comments, enable GitHub Discussions on the repo, get the IDs from https://giscus.app and fill in `giscus` in `src/config.ts`.

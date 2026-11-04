@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "../components/PageHeading.astro";
+import About from "../components/About.astro";
+import Experience from "../components/Experience.astro";
+import Education from "../components/Education.astro";
+import Certifications from "../components/Certifications.astro";
+import { siteConfig } from "../config";
+---
+
+<BaseLayout title="About" description={`About ${siteConfig.name}: skills, experience, education and certifications.`}>
+  <PageHeading title="About me" subtitle={siteConfig.title} />
+  <About />
+  <Experience />
+  <Education />
+  <Certifications />
+</BaseLayout>

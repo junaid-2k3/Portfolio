@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "./PageHeading.astro";
+import PostCard from "./PostCard.astro";
+import type { Post } from "../lib/posts";
+
+interface Props {
+  kind: string;
+  name: string;
+  /** URL of the index page for this taxonomy, e.g. "/tags/". */
+  indexHref: string;
+  posts: Post[];
+  /** Series read oldest-first. */
+  ordered?: boolean;
+}
+const { kind, name, indexHref, posts, ordered = false } = Astro.props;
+const list = ordered ? [...posts].reverse() : posts;
+---
+
+<BaseLayout title={`${kind}: ${name}`} description={`Posts filed under ${name}.`}>
+  <PageHeading title={name} subtitle={`${posts.length} post${posts.length === 1 ? "" : "s"} · ${kind}`} />
+  <section class="mx-auto max-w-3xl px-6 py-10">
+    <div class="space-y-10">
+      {list.map((post) => <PostCard post={post} detailed />)}
+    </div>
+    <p class="mt-10 text-center"><a href={indexHref} class="font-semibold text-accent hover:underline">All {kind.toLowerCase()}s</a></p>
+  </section>
+</BaseLayout>

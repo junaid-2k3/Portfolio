@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import BlogList from "../../../components/BlogList.astro";
+import { getPublishedPosts } from "../../../lib/posts";
+import { siteConfig } from "../../../config";
+
+// Page 1 is /blog/ (index.astro); this route only emits pages 2 and up.
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: siteConfig.blog.postsPerPage }).filter(
+    (p) => p.props.page.currentPage > 1
+  );
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title={`Blog - page ${page.currentPage}`} description={`Blog by ${siteConfig.name}.`}>
+  <BlogList posts={page.data} currentPage={page.currentPage} totalPages={page.lastPage} />
+</BaseLayout>

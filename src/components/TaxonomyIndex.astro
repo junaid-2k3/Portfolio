@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeading from "./PageHeading.astro";
+import type { Post } from "../lib/posts";
+
+interface Props {
+  title: string;
+  /** URL prefix, e.g. "/tags". */
+  base: string;
+  groups: Map<string, { name: string; posts: Post[] }>;
+}
+const { title, base, groups } = Astro.props;
+const entries = [...groups.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name));
+---
+
+<BaseLayout title={title} description={`All ${title.toLowerCase()} on the blog.`}>
+  <PageHeading title={title} />
+  <section class="mx-auto max-w-3xl px-6 py-10">
+    {
+      entries.length > 0 ? (
+        <ul class="flex flex-wrap justify-center gap-3">
+          {entries.map(([slug, { name, posts }]) => (
+            <li>
+              <a href={`${base}/${slug}/`} class="inline-block rounded-full border border-line bg-surface px-4 py-2 font-medium text-fg hover:border-accent hover:text-accent">
+                {name} <span class="text-muted">({posts.length})</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-center text-muted">Nothing here yet.</p>
+      )
+    }
+  </section>
+</BaseLayout>

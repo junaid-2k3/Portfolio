@@ -5,85 +5,43 @@ const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
 
 {
   hasExperience && (
-    <section id="experience" class="p-8 sm:p-12 md:p-16 lg:p-24">
-      <div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div class="lg:col-span-4" data-reveal>
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
-              Experience
-            </h2>
+    <section id="experience" class="mx-auto max-w-3xl px-6 py-12">
+      <h2 class="text-2xl font-bold tracking-tight text-fg" data-reveal>Experience</h2>
+      <div class="relative mt-8" data-timeline>
+        <svg class="absolute left-1/2 top-0 z-0 h-full w-0.5 -translate-x-1/2 text-line" aria-hidden="true">
+          {/*
+            No viewBox on purpose: with one, the non-uniform scale makes
+            getTotalLength() report viewBox units, and anime's draw maths
+            then produce a dash pattern far longer than the visible line.
+            Without it, user units are pixels and the length is real.
+          */}
+          <line data-timeline-line x1="1" y1="0" x2="1" y2="100%" stroke="currentColor" stroke-width="2" />
+        </svg>
+        {siteConfig.experience.map((exp) => (
+          <div class="relative z-10 mb-12 last:mb-0" data-reveal data-timeline-entry>
             <div
-              class="w-[75px] h-[5px] mt-2 rounded-full"
-              style={`background-color: ${siteConfig.accentColor}`}
+              class="absolute left-1/2 -top-2 z-20 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-accent bg-accent"
+              data-timeline-dot
             />
-          </div>
-
-          <div class="lg:col-span-8">
-            <div class="relative" data-timeline>
-              <svg
-                class="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 z-0"
-                aria-hidden="true"
-              >
-                {/*
-                  No viewBox on purpose: with one, the non-uniform scale makes
-                  getTotalLength() report viewBox units, and anime's draw maths
-                  then produce a dash pattern far longer than the visible line.
-                  Without it, user units are pixels and the length is real.
-                */}
-                <line
-                  data-timeline-line
-                  x1="1"
-                  y1="0"
-                  x2="1"
-                  y2="100%"
-                  stroke="#d1d5db"
-                  stroke-width="2"
-                />
-              </svg>
-              {siteConfig.experience.map((exp) => (
-                <div class="relative z-10 mb-12 last:mb-0" data-reveal data-timeline-entry>
-                  {/* Timeline dot at top of card */}
-                  <div
-                    class="absolute left-1/2 -top-2 w-4 h-4 bg-white border-2 rounded-full -translate-x-1/2 z-20"
-                    data-timeline-dot
-                    style={`border-color: ${siteConfig.accentColor}; background-color: ${siteConfig.accentColor}`}
-                  />
-
-                  {/* Experience card */}
-                  <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 sm:p-5 md:p-6 hover:shadow-md transition-shadow duration-300">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
-                      <div>
-                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900">
-                          {exp.title}
-                        </h3>
-                        <p
-                          class="text-base sm:text-lg"
-                          style={`color: ${siteConfig.accentColor}`}
-                        >
-                          {exp.company}
-                        </p>
-                      </div>
-                      <span class="text-xs sm:text-sm text-gray-500 mt-2 sm:mt-0">
-                        {exp.dateRange}
-                      </span>
-                    </div>
-
-                    <ul class="space-y-2">
-                      {exp.bullets.map((bullet) => (
-                        <li class="flex items-start">
-                          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 mr-3 flex-shrink-0" />
-                          <span class="text-sm sm:text-base text-gray-600">
-                            {bullet}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+            <div class="rounded-xl border border-line bg-surface p-5">
+              <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 class="text-lg font-semibold text-fg">{exp.title}</h3>
+                  <p class="text-accent">{exp.company}</p>
                 </div>
-              ))}
+                <span class="mt-2 text-sm text-muted sm:mt-0">{exp.dateRange}</span>
+              </div>
+              <ul class="space-y-2">
+                {exp.bullets.map((bullet) => (
+                  <li class="flex items-start">
+                    <span class="mr-3 mt-2 inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-muted" />
+                    <span class="text-muted">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   )

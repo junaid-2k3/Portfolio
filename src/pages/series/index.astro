@@ -1,0 +1,8 @@
+---
+import TaxonomyIndex from "../../components/TaxonomyIndex.astro";
+import { getPublishedPosts, groupBy } from "../../lib/posts";
+
+const groups = groupBy(await getPublishedPosts(), (p) => p.data.series ? [p.data.series] : []);
+---
+
+<TaxonomyIndex title="Series" base="/series" groups={groups} />

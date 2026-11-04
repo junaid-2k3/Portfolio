@@ -1,0 +1,129 @@
+---
+import type { MarkdownHeading } from "astro";
+import { Image } from "astro:assets";
+import BaseLayout from "./BaseLayout.astro";
+import Toc from "../components/Toc.astro";
+import SeriesNav from "../components/SeriesNav.astro";
+import PostCard from "../components/PostCard.astro";
+import Giscus from "../components/Giscus.astro";
+import { formatDate, slugify, type Post } from "../lib/posts";
+
+interface Props {
+  post: Post;
+  headings: MarkdownHeading[];
+  minutes: number;
+  seriesPosts: Post[];
+  related: Post[];
+  newer?: Post;
+  older?: Post;
+}
+const { post, headings, minutes, seriesPosts, related, newer, older } = Astro.props;
+const { title, description, date, updated, tags, categories, cover, coverAlt, ogImage, draft } = post.data;
+const image = ogImage ?? cover?.src;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  type="article"
+  publishedTime={date}
+  modifiedTime={updated}
+  tags={tags}
+  smoothScroll={false}
+  noindex={draft}
+>
+  <article class="mx-auto max-w-3xl px-6 py-12">
+    <div data-pagefind-body>
+      <header class="mb-8">
+        <p class="mb-3 text-sm">
+          <a href="/blog/" class="font-semibold text-accent hover:underline">← All posts</a>
+        </p>
+        <h1 class="text-4xl font-extrabold tracking-tight text-fg sm:text-5xl" data-pagefind-meta="title">{title}</h1>
+        <p class="mt-3 text-lg text-muted">{description}</p>
+        <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          {updated && <span>· Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+          <span>· {minutes} min read</span>
+          {draft && <span class="rounded bg-chip px-2 py-0.5 font-semibold text-fg">Draft</span>}
+        </p>
+        {
+          categories.length > 0 && (
+            <p class="mt-2 flex flex-wrap gap-3 text-sm">
+              {categories.map((c) => (
+                <a href={`/categories/${slugify(c)}/`} class="font-semibold text-accent hover:underline">{c}</a>
+              ))}
+            </p>
+          )
+        }
+      </header>
+
+      {
+        cover && (
+          <Image
+            src={cover}
+            width={1200}
+            alt={coverAlt}
+            class="mb-8 aspect-[16/9] w-full rounded-xl border border-line object-cover"
+            data-pagefind-ignore
+          />
+        )
+      }
+
+      <div data-pagefind-ignore>
+        <SeriesNav current={post} posts={seriesPosts} />
+        <Toc headings={headings} />
+      </div>
+
+      <div class="prose prose-lg">
+        <slot />
+      </div>
+    </div>
+
+    {
+      tags.length > 0 && (
+        <ul class="mt-10 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li>
+              <a href={`/tags/${slugify(tag)}/`} class="rounded-full bg-chip px-3 py-1 text-sm font-medium text-fg hover:text-accent">
+                #{tag}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      (newer || older) && (
+        <nav class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2" aria-label="More posts">
+          {older ? (
+            <a href={`/blog/${older.id}/`} class="rounded-xl border border-line bg-surface p-4 hover:border-accent">
+              <span class="text-xs font-semibold uppercase tracking-widest text-muted">← Older</span>
+              <span class="mt-1 block font-semibold text-fg">{older.data.title}</span>
+            </a>
+          ) : <span />}
+          {newer ? (
+            <a href={`/blog/${newer.id}/`} class="rounded-xl border border-line bg-surface p-4 text-right hover:border-accent">
+              <span class="text-xs font-semibold uppercase tracking-widest text-muted">Newer →</span>
+              <span class="mt-1 block font-semibold text-fg">{newer.data.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      )
+    }
+
+    {
+      related.length > 0 && (
+        <section class="mt-12" aria-label="Related posts">
+          <h2 class="mb-6 text-2xl font-bold tracking-tight text-fg">Related posts</h2>
+          <div class="grid gap-8 sm:grid-cols-2">
+            {related.map((p) => <PostCard post={p} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <Giscus />
+  </article>
+</BaseLayout>

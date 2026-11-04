@@ -1,80 +1,85 @@
 ---
 import { siteConfig } from "../config";
+import ThemeToggle from "./ThemeToggle.astro";
 
-const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
-const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
-const hasEducation = siteConfig.education && siteConfig.education.length > 0;
-const hasCertifications = siteConfig.certifications && siteConfig.certifications.length > 0;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+// A nav item is active on its own page and on pages beneath it (post pages
+// keep "Blog" lit). "Contact" is an anchor on the home page, so never active.
+const isActive = (href: string) => {
+  if (href.includes("#")) return false;
+  return href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+};
 ---
 
-<header
-  id="header"
-  class="fixed top-0 left-0 right-0 z-50 hidden md:block"
-  data-nav
->
-  <nav class="max-w-7xl mx-auto px-8 py-4">
-    <ul class="flex items-center gap-8 justify-center">
-      <li>
-        <a
-          href="#about"
-          class="nav-link text-gray-700 hover:text-black transition-colors font-medium"
-          style={`--accent-color: ${siteConfig.accentColor}`}
-        >
-          About
-        </a>
-      </li>
+<header class="sticky top-0 z-50 bg-bg/85 backdrop-blur border-b border-transparent" id="site-header">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4" aria-label="Main">
+    <div class="flex items-center gap-3">
+      <a href="/" class="text-xl font-bold tracking-tight text-fg">{siteConfig.name}</a>
+      <ThemeToggle />
+    </div>
+
+    <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
       {
-        hasProjects && (
+        siteConfig.nav.map((item) => (
           <li>
             <a
-              href="#projects"
-              class="nav-link text-gray-700 hover:text-black transition-colors font-medium"
-          style={`--accent-color: ${siteConfig.accentColor}`}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class:list={[
+                "pb-1 border-b-2 transition-colors hover:text-accent",
+                isActive(item.href) ? "border-fg text-fg" : "border-transparent text-fg",
+              ]}
             >
-              Projects
+              {item.label}
             </a>
           </li>
-        )
-      }
-      {
-        hasExperience && (
-          <li>
-            <a
-              href="#experience"
-              class="nav-link text-gray-700 hover:text-black transition-colors font-medium"
-          style={`--accent-color: ${siteConfig.accentColor}`}
-            >
-              Experience
-            </a>
-          </li>
-        )
-      }
-      {
-        hasEducation && (
-          <li>
-            <a
-              href="#education"
-              class="nav-link text-gray-700 hover:text-black transition-colors font-medium"
-          style={`--accent-color: ${siteConfig.accentColor}`}
-            >
-              Education
-            </a>
-          </li>
-        )
-      }
-      {
-        hasCertifications && (
-          <li>
-            <a
-              href="#certifications"
-              class="nav-link text-gray-700 hover:text-black transition-colors font-medium"
-          style={`--accent-color: ${siteConfig.accentColor}`}
-            >
-              Certifications
-            </a>
-          </li>
-        )
+        ))
       }
     </ul>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-chip"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
   </nav>
+
+  <ul id="mobile-menu" class="hidden md:hidden border-t border-line bg-bg px-6 py-3 text-base font-medium">
+    {
+      siteConfig.nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={["block py-2", isActive(item.href) ? "text-accent" : "text-fg"]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  menu?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) {
+      menu.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+    }
+  });
+</script>

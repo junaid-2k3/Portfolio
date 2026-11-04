@@ -1,0 +1,31 @@
+---
+import { slugify, type Post } from "../lib/posts";
+
+interface Props {
+  current: Post;
+  posts: Post[];
+}
+const { current, posts } = Astro.props;
+const series = current.data.series;
+---
+
+{
+  series && posts.length > 1 && (
+    <nav class="mb-8 rounded-xl border border-line bg-surface p-4" aria-label="Series">
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent">
+        Series: <a href={`/series/${slugify(series)}/`} class="hover:underline">{series}</a>
+      </p>
+      <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm">
+        {posts.map((p) => (
+          <li>
+            {p.id === current.id ? (
+              <span class="font-semibold text-fg">{p.data.title}</span>
+            ) : (
+              <a href={`/blog/${p.id}/`} class="text-muted hover:text-accent">{p.data.title}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
