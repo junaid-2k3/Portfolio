@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # personal documents
 myResume/
+
+# graphify output
+graphify-out/
